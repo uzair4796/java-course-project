@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.fcc.bms.controller.AdminController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="topbar">
+            <Label text="FCC Bank - Administrator" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" styleClass="topbar-text"/>
+            <Button text="Change password" onAction="#onChangePassword"/>
+            <Button text="Log out" onAction="#onLogout"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ============================ CUSTOMERS ============================ -->
+            <Tab text="Customers">
+                <content>
+                    <VBox spacing="10" styleClass="pad">
+                        <TableView fx:id="customerTable" VBox.vgrow="ALWAYS"/>
+                        <Label text="Customer profile (select a row to edit it)" styleClass="section"/>
+                        <GridPane hgap="10" vgap="8">
+                            <Label text="Full name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="nameField" prefWidth="240" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            <Label text="National ID (13 digits)" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                            <TextField fx:id="nidField" prefWidth="240" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                            <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="Phone" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                            <TextField fx:id="phoneField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                            <Label text="Address" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="addressField" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="3"/>
+
+                            <Label text="Login username" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <TextField fx:id="usernameField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            <Label text="Initial PIN (4-6 digits)" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                            <PasswordField fx:id="pinField" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                        </GridPane>
+                        <HBox spacing="10">
+                            <Button text="Create customer" onAction="#onCreateCustomer" styleClass="primary"/>
+                            <Button text="Update selected" onAction="#onUpdateCustomer"/>
+                            <Button text="Clear / New" onAction="#onClearCustomerForm"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- ============================ ACCOUNTS ============================ -->
+            <Tab text="Accounts">
+                <content>
+                    <VBox spacing="10" styleClass="pad">
+                        <TableView fx:id="accountTable" VBox.vgrow="ALWAYS"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Selected account:" styleClass="header-label"/>
+                            <Button text="Freeze" onAction="#onFreeze"/>
+                            <Button text="Unfreeze" onAction="#onUnfreeze"/>
+                            <Button text="Close account" onAction="#onCloseAccount" styleClass="danger"/>
+                        </HBox>
+                        <Label text="Open a new account" styleClass="section"/>
+                        <GridPane hgap="10" vgap="8">
+                            <Label text="Customer" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <ComboBox fx:id="customerCombo" prefWidth="240" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            <Label text="Account type" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                            <ComboBox fx:id="typeCombo" prefWidth="240" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                            <Label text="Initial deposit" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="initialField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="Interest rate % (savings)" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                            <TextField fx:id="interestField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                            <Label text="Minimum balance (savings)" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="minBalanceField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            <Label text="Overdraft limit (checking)" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                            <TextField fx:id="overdraftLimitField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+                        </GridPane>
+                        <Button text="Open account" onAction="#onOpenAccount" styleClass="primary"/>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- ============================ TELLER ============================ -->
+            <Tab text="Teller operations">
+                <content>
+                    <VBox spacing="12" styleClass="pad">
+                        <Label text="Over-the-counter deposit, withdrawal and transfer. Selecting an account on the Accounts tab fills in the account number." styleClass="muted"/>
+                        <GridPane hgap="10" vgap="10">
+                            <Label text="Account number" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="tellerAccountField" promptText="ACC-0001" prefWidth="260" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            <Label text="Amount" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="tellerAmountField" promptText="0.00" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="Destination account (transfers)" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="tellerDestField" promptText="ACC-0002" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        </GridPane>
+                        <HBox spacing="10">
+                            <Button text="Deposit" onAction="#onDeposit" styleClass="primary"/>
+                            <Button text="Withdraw" onAction="#onWithdraw" styleClass="primary"/>
+                            <Button text="Transfer" onAction="#onTransfer" styleClass="primary"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- ============================ STATEMENTS ============================ -->
+            <Tab text="Statements">
+                <content>
+                    <VBox spacing="10" styleClass="pad">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Account"/>
+                            <TextField fx:id="stmtAccountField" promptText="ACC-0001" prefWidth="130"/>
+                            <Label text="From"/>
+                            <DatePicker fx:id="fromDate" prefWidth="130"/>
+                            <Label text="To"/>
+                            <DatePicker fx:id="toDate" prefWidth="130"/>
+                            <Button text="Mini statement" onAction="#onMiniStatement"/>
+                            <Button text="Full statement" onAction="#onFullStatement" styleClass="primary"/>
+                        </HBox>
+                        <Label fx:id="stmtHeader" styleClass="header-label" wrapText="true"/>
+                        <TableView fx:id="txnTable" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </content>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

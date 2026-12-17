@@ -1,0 +1,18 @@
+.root-bg { -fx-background-color: linear-gradient(to bottom right, #0f3d3e, #1b6b6d); }
+.card { -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 30; -fx-max-width: 380; -fx-max-height: 460;
+        -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 24, 0.2, 0, 6); }
+.brand { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0f3d3e; }
+.title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #222; }
+.muted { -fx-text-fill: #666; }
+.error { -fx-text-fill: #c0392b; -fx-font-size: 12px; }
+.link { -fx-background-color: transparent; -fx-text-fill: #1b6b6d; -fx-underline: true; -fx-cursor: hand; }
+.topbar { -fx-background-color: #0f3d3e; -fx-padding: 10 16 10 16; }
+.topbar-title { -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; }
+.topbar-text { -fx-text-fill: #cfe8e8; }
+.pad { -fx-padding: 14; }
+.section { -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #0f3d3e; }
+.primary { -fx-background-color: #1b6b6d; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.primary:hover { -fx-background-color: #0f3d3e; }
+.danger { -fx-background-color: #b03a2e; -fx-text-fill: white; -fx-cursor: hand; }
+.header-label { -fx-font-weight: bold; -fx-text-fill: #0f3d3e; }
+.table-view { -fx-pref-height: 260; }

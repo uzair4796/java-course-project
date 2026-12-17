@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.fcc.bms.controller.LoginController" styleClass="root-bg">
+    <VBox alignment="CENTER" spacing="12" styleClass="card">
+        <Label text="FCC Bank" styleClass="brand"/>
+        <Label fx:id="titleLabel" styleClass="title"/>
+        <Label fx:id="hintLabel" styleClass="muted"/>
+        <TextField fx:id="usernameField" promptText="Username"/>
+        <PasswordField fx:id="secretField" promptText="PIN" onAction="#onLogin"/>
+        <Label fx:id="errorLabel" styleClass="error" wrapText="true"/>
+        <Button text="Log in" onAction="#onLogin" defaultButton="true" styleClass="primary" maxWidth="Infinity"/>
+        <Button fx:id="switchButton" onAction="#onSwitchRole" styleClass="link"/>
+    </VBox>
+</StackPane>
